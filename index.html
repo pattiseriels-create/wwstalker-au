@@ -1,285 +1,401 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11131b">
-<title>AFTER 21:15 — Interactive AU</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b141a">
+<title>HP Elisha · Malam di Kos Mustika</title>
 <style>
-:root{--bg:#0b0d13;--panel:#171a24;--panel2:#202432;--line:#303647;--muted:#929bad;--text:#edf0f6;--accent:#b7a4ff;--green:#65d6a3;--red:#ff6e79;--yellow:#f5c96b}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 15%,#25243a 0,#10121b 42%,#08090e 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);display:flex;justify-content:center;align-items:center;padding:22px}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.shell{width:min(100%,430px);height:min(900px,calc(100vh - 30px));min-height:690px;border:1px solid #4b5060;border-radius:38px;background:#080a10;padding:10px;box-shadow:0 30px 100px #000b,0 0 0 5px #ffffff08;position:relative;overflow:hidden}
-.phone{height:100%;border-radius:29px;overflow:hidden;background:#10131d;position:relative;display:flex;flex-direction:column}
-.status{height:31px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font-size:11px;font-weight:700;background:#11141e;letter-spacing:.2px;z-index:5}
-.status .right{display:flex;gap:7px;align-items:center}.battery{width:22px;height:10px;border:1px solid #dce1ec;border-radius:3px;padding:1px;position:relative}.battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#dce1ec;border-radius:0 2px 2px 0}.battery i{display:block;height:100%;width:42%;background:var(--green);border-radius:1px}.status .critical{color:var(--red)}
-#app{flex:1;min-height:0;position:relative;overflow:hidden}.screen{height:100%;overflow:auto;padding:18px 16px 24px;display:none;animation:fade .22s ease}.screen.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
-.lock{background:linear-gradient(160deg,#29263c,#141827 55%,#11131b);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:55px 22px 28px}.locktime{font-size:66px;font-weight:200;letter-spacing:-4px;margin:0}.lockdate{color:#c5c5d7;font-size:13px}.locknote{background:#ffffff12;border:1px solid #ffffff18;border-radius:16px;padding:13px;text-align:left;width:100%;font-size:12px;color:#d7d9e5}.unlock{border:1px solid #ffffff50;background:#ffffff14;color:white;padding:12px 24px;border-radius:30px}
-.home-head{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 22px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}.home-head strong{font-size:14px}.wallpaper{background:linear-gradient(135deg,#403b62,#242b42 55%,#192e37);border-radius:20px;padding:18px;margin-bottom:24px;min-height:115px;display:flex;flex-direction:column;justify-content:flex-end}.wallpaper small{color:#ddd7ff}.wallpaper b{font-size:22px;font-weight:600}.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px}.appicon{border:0;background:none;color:var(--text);display:flex;align-items:center;flex-direction:column;gap:7px;font-size:10px}.glyph{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 18px #0004}.wa{background:#1d9c6c}.gallery{background:#bc7799}.notes{background:#d4a74c;color:#201a0d}.orders{background:#5576ba}.settings{background:#555d70}.phoneapp{background:#6557a9}.appdock{position:absolute;bottom:12px;left:16px;right:16px;border:1px solid #ffffff12;background:#ffffff0c;backdrop-filter:blur(10px);border-radius:22px;padding:12px;display:flex;justify-content:space-around}
-.sectiontop{display:flex;align-items:center;gap:10px;margin:-2px 0 16px}.back{border:0;background:#ffffff12;color:white;border-radius:11px;width:34px;height:34px}.sectiontop h2{font-size:17px;margin:0}.sub{color:var(--muted);font-size:11px}
-.chatlist{display:flex;flex-direction:column;gap:8px}.chatrow{width:100%;border:1px solid #ffffff0c;background:#191e2a;color:var(--text);border-radius:15px;padding:12px;display:flex;gap:11px;text-align:left;align-items:center}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#36334e;color:#ddd4ff;font-weight:700;flex-shrink:0}.chatmeta{flex:1;min-width:0}.chatmeta b{display:block;font-size:13px}.chatmeta small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;font-size:11px}.timehint{font-size:10px;color:var(--muted)}
-.chatview{padding:0!important;display:none;flex-direction:column}.chatview.active{display:flex}.chathead{padding:10px 14px;display:flex;gap:10px;align-items:center;background:#1a1f2b;border-bottom:1px solid #ffffff10}.chathead .avatar{width:34px;height:34px}.chathead b{font-size:13px}.chatbody{flex:1;overflow:auto;padding:14px 12px 12px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(#111722,#141925)}.daytag{text-align:center;color:#8e98aa;font-size:10px;margin:5px}.bubble{max-width:84%;padding:9px 11px;border-radius:14px;font-size:12px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere;position:relative}.bubble.them{background:#252c3b;align-self:flex-start;border-bottom-left-radius:4px}.bubble.me{background:#514675;align-self:flex-end;border-bottom-right-radius:4px}.bubble .stamp{display:block;text-align:right;font-size:9px;color:#c0bbd3;margin-top:4px}.typing{font-size:10px;color:#a8a0c8;padding:2px 5px;min-height:17px}.choices{padding:10px 12px 14px;background:#171c27;border-top:1px solid #ffffff10;display:flex;flex-direction:column;gap:7px}.choice{border:1px solid #655c8b;background:#28243a;color:#eee9ff;border-radius:12px;padding:10px 12px;text-align:left;font-size:11px;line-height:1.4}.choice:hover{background:#39314f}.choice:disabled{opacity:.4;cursor:not-allowed}
-.chatinput{display:flex;gap:8px;padding:8px 12px;background:#171c27}.fakeinput{flex:1;background:#252b38;border-radius:20px;padding:10px 13px;color:#8e97a8;font-size:11px}.send{border:0;border-radius:50%;width:36px;background:#7664a7;color:white}
-.card{background:#1a202c;border:1px solid #ffffff10;border-radius:16px;padding:14px;margin:10px 0}.card h3{font-size:13px;margin:0 0 8px}.card p{font-size:11px;line-height:1.55;color:#c1c7d3;margin:5px 0}.noteitem{padding:10px;border-bottom:1px solid #ffffff12;font-size:11px;line-height:1.5}.noteitem:last-child{border:0}.check{color:var(--green)}.photo{height:130px;border-radius:12px;background:linear-gradient(145deg,#30394b,#171b26);display:grid;place-items:center;font-size:12px;color:#aab4c7;margin:8px 0;position:relative;overflow:hidden}.photo.mystery{background:linear-gradient(90deg,#111722,#283142 48%,#111722)}.photo.mystery:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff12,transparent);transform:skewX(-20deg)}.orderline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10;font-size:11px}.pill{font-size:9px;padding:4px 7px;border-radius:20px;background:#4a3d2b;color:#f3ca77}
-.toast{position:absolute;top:8px;left:12px;right:12px;z-index:20;background:#272d3b;border:1px solid #5a6071;border-radius:14px;padding:11px 13px;box-shadow:0 12px 30px #0009;font-size:11px;animation:toastin .25s ease}.toast b{display:block;font-size:11px;margin-bottom:3px}.toast small{color:#c4cad5}@keyframes toastin{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
-.glitch{animation:glitch .22s steps(2) 3}@keyframes glitch{0%{transform:translate(0);filter:none}25%{transform:translate(2px,-1px);filter:hue-rotate(70deg)}50%{transform:translate(-2px,1px);filter:contrast(1.5)}75%{transform:translate(1px,0);filter:hue-rotate(-70deg)}100%{transform:none;filter:none}}
-.dim:after{content:"";position:absolute;inset:0;background:#0008;pointer-events:none;z-index:4}.glow{color:var(--yellow)}.danger{color:var(--red)}.homebar{height:17px;display:grid;place-items:center;background:#11141e}.homebar:after{content:"";width:105px;height:4px;background:#d9dce5;border-radius:5px}
-.progress{height:4px;background:#303545;border-radius:9px;overflow:hidden;margin:12px 0 16px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#8d7bc5,#d5b7ff);width:16.66%;transition:width .4s}
-.footerhint{font-size:9px;color:#788295;text-align:center;margin-top:12px}
-#endScreen{text-align:center;padding-top:38px}.endingicon{font-size:42px;margin:15px}.endingtitle{font-size:24px;margin:8px 0}.restart{border:0;background:#8e7bc5;color:#fff;border-radius:13px;padding:12px 18px;margin:7px}.secondary{background:#2a3040;border:1px solid #485064}
-@media(max-width:500px){body{padding:0;background:#08090e}.shell{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;padding:0;box-shadow:none}.phone{border-radius:0}.homebar{padding-bottom:2px}}
+:root{--bg:#0b141a;--pn:#111b21;--in:#202c33;--out:#005c4b;--ln:#26343c;--dim:#8696a0;--ac:#25d3a2;--red:#e5533d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#04080a;color:#e9edef;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#stage{height:100dvh;display:grid;place-items:center}
+#phone{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+@media(min-width:520px){#phone{width:390px;height:820px;max-height:96dvh;border:10px solid #151b1f;border-radius:46px;box-shadow:0 0 0 2px #26313a,0 30px 80px #000}}
+/* status bar & progres */
+#sb{position:absolute;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 20px 4px;font-size:13px;font-weight:600;pointer-events:none;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.sbr{display:flex;gap:7px;align-items:center;font-size:11px}
+.dotc{width:7px;height:7px;border-radius:50%;display:none}.dotc.on{display:block}#dc{background:#ff9f0a}#dm2{background:#30d158}
+.bt{width:22px;height:11px;border:1.5px solid #8a9;border-radius:3px;padding:1px}.bt b{display:block;height:100%;background:#fff;border-radius:1px}.bt.lo b{background:var(--red)}
+#prg{position:absolute;top:calc(34px + env(safe-area-inset-top));left:0;right:0;z-index:49;display:flex;justify-content:space-between;align-items:center;padding:2px 16px;font-size:10px;color:var(--dim);pointer-events:none}
+#prg i{display:inline-block;width:14px;height:3px;border-radius:2px;background:#26343c;margin-left:3px}#prg i.on{background:var(--ac)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}.scr.on{opacity:1;visibility:visible;transition-delay:0s}
+.top{padding-top:calc(54px + env(safe-area-inset-top))}.pad{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.v{display:flex;flex-direction:column;flex:1;min-height:0}
+.sc{overflow-y:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.dim{color:var(--dim)}
+.pill{background:var(--ac);color:#04251c;border-radius:22px;padding:11px 22px;font-weight:700;min-height:44px}
+.tg{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 16px;border:1px solid var(--ln);border-radius:14px;min-height:48px;text-align:left}
+/* lock/home */
+.wall{background:radial-gradient(120% 70% at 50% 100%,#14323a,#0b141a 60%)}
+.ic{width:60px;height:60px;border-radius:15px;display:grid;place-items:center;font-size:29px;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.bd{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--red);font-size:12px;display:none;place-items:center;padding:0 5px}
+.glass{background:rgba(32,44,51,.7);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px 14px}
+#hb{position:absolute;left:50%;bottom:calc(4px + env(safe-area-inset-bottom));transform:translateX(-50%);width:200px;height:30px;z-index:45;display:none;place-items:center}#hb.show{display:grid}#hb i{display:block;width:140px;height:5px;border-radius:3px;background:#fff}
+/* WA list/chat */
+.wh{display:flex;align-items:center;gap:10px;padding:0 12px 10px;border-bottom:1px solid var(--ln);background:var(--pn)}
+.bk{font-size:28px;color:var(--ac);min-width:44px;min-height:44px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:62px;border-bottom:1px solid var(--ln);text-align:left;width:100%}
+.av{width:46px;height:46px;border-radius:50%;background:#2a3942;display:grid;place-items:center;font-size:22px;flex:none}
+.ud{min-width:20px;height:20px;border-radius:10px;background:var(--ac);color:#04251c;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.m{display:flex;flex-direction:column;max-width:82%;animation:pop .25s both}.m.me{align-self:flex-end;align-items:flex-end}.m.th{align-self:flex-start}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.b{padding:7px 11px 5px;border-radius:12px;font-size:14.5px;line-height:1.35;word-break:break-word}.th .b{background:var(--in);border-top-left-radius:3px}.me .b{background:var(--out);border-top-right-radius:3px}
+.wn .b{background:#2a1f26;border:1px solid #5a2b3a}
+.mt{font-size:10px;color:var(--dim);margin-top:2px;text-align:right}.tk{color:#8696a0;margin-left:3px}.tk.rd{color:#53bdeb}
+.sn{font-size:11.5px;font-weight:700;margin-bottom:1px}
+.del{font-style:italic;color:var(--dim)}
+.vn{display:flex;align-items:center;gap:8px;min-width:170px}.vn button{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15)}.wv{display:inline-flex;gap:2px;align-items:center;height:22px}.wv i{width:2px;border-radius:1px;background:#9ab}
+.tr{font-size:12.5px;color:#cfe;margin-top:6px;border-top:1px dashed #456;padding-top:4px}
+.chs{padding:6px 12px;display:flex;flex-direction:column;gap:6px;max-height:42%;overflow-y:auto;border-top:1px solid var(--ln);background:var(--pn)}
+.chs button{padding:10px 13px;border:1px solid #2e6b5a;border-radius:14px;font-size:14px;text-align:left;background:#0d2a24;min-height:44px}
+.inp{margin:6px 12px calc(34px + env(safe-area-inset-bottom));border-radius:22px;background:var(--in);padding:4px 14px;display:flex;align-items:center;min-height:42px}.inp input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e9edef;font-size:15px;min-height:34px}
+#bn{position:absolute;top:calc(56px + env(safe-area-inset-top));left:10px;right:10px;z-index:80;border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;text-align:left;transform:translateY(-220%);transition:transform .4s}#bn.on{transform:none}
+#bn.sy{border-color:#7a2d2d;background:rgba(48,20,20,.92)}
+/* galeri, catatan, pesanan */
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0 3px}.th2{aspect-ratio:1;position:relative;overflow:hidden;border-radius:6px;background:#1c2a31}.th2 img{width:100%;height:100%;object-fit:cover;display:block}
+.nw{position:absolute;top:6px;right:6px;background:var(--red);font-size:10px;border-radius:8px;padding:2px 6px}
+.nt{padding:12px 16px;border-bottom:1px solid var(--ln);text-align:left;width:100%}
+.ord{padding:12px 16px;border-bottom:1px solid var(--ln);text-align:left;width:100%}.ord.sus{background:#2a1618}
+/* overlays */
+.ov{position:absolute;inset:0;z-index:90;background:rgba(4,8,10,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;opacity:0;visibility:hidden;transition:.3s}.ov.on{opacity:1;visibility:visible}
+#bab{z-index:95;background:#000}#bab h2{margin:0;font-size:26px;letter-spacing:.05em}
+#dm{position:absolute;inset:0;z-index:70;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s}
+#gl{position:absolute;inset:0;z-index:75;pointer-events:none;opacity:0;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,0,60,.18) 0 2px,transparent 2px 5px),linear-gradient(90deg,rgba(0,255,220,.14),transparent 40%,rgba(255,0,80,.14))}
+#phone.gl #gl{opacity:1;animation:gj .6s steps(6)}#phone.gl .scr.on{animation:gx .6s steps(6)}
+@keyframes gj{0%,100%{transform:none}30%{transform:translateX(-6px)}60%{transform:translateX(5px) scaleY(1.02)}}
+@keyframes gx{0%,100%{transform:none;filter:none}25%{transform:translate(-4px,2px);filter:hue-rotate(60deg)}55%{transform:translate(4px,-2px);filter:saturate(2)}}
+.rm *{animation:none!important;transition-duration:.01s!important}.rm #gl{display:none}
+@keyframes bl{0%,60%,100%{opacity:.4}30%{opacity:1}}.ty{display:inline-flex;gap:3px}.ty i{width:6px;height:6px;border-radius:50%;background:#9ab;animation:bl 1.2s infinite}.ty i:nth-child(2){animation-delay:.2s}.ty i:nth-child(3){animation-delay:.4s}
+.fl{opacity:0;transition:opacity 1.6s}.fl.on{opacity:1}
 </style>
 </head>
 <body>
-<div class="shell"><div class="phone" id="phone">
- <div class="status"><span id="statusTime">21:15</span><span class="right"><span id="network">▮▮▮ 4G</span><span id="camera" style="display:none;color:#ff747e">● CAM</span><span id="mic" style="display:none;color:#f5c96b">● MIC</span><span id="batteryText">42%</span><span class="battery"><i id="batteryFill"></i></span></span></div>
- <main id="app">
-  <section class="screen lock active" id="lockScreen">
-   <div><div class="eyebrow">KOS MUSTIKA • LANTAI 2</div><p class="locktime" id="lockTime">21:15</p><div class="lockdate">Sabtu malam · Semester 5</div></div>
-   <div class="locknote"><b>🔔 2 notifikasi baru</b><br><span id="lockNotif">Kelompok 4 Matkul · Iza: jangan lupa revisi BAB 3 yaa</span></div>
-   <button class="unlock" onclick="unlockPhone()">Geser untuk membuka ↑</button>
-  </section>
-  <section class="screen" id="homeScreen">
-   <div class="home-head"><div><div class="eyebrow">Sabtu, malam yang panjang</div><strong>Halo, Elisha.</strong></div><span class="sub">Semester 5</span></div>
-   <div class="wallpaper"><small>21:15 — Kos Mustika</small><b>Just get through tonight.</b></div>
-   <div class="apps">
-    <button class="appicon" onclick="openApp('whatsapp')"><span class="glyph wa">◉</span>WhatsApp</button>
-    <button class="appicon" onclick="openApp('gallery')"><span class="glyph gallery">▧</span>Galeri</button>
-    <button class="appicon" onclick="openApp('notes')"><span class="glyph notes">▤</span>Catatan</button>
-    <button class="appicon" onclick="openApp('orders')"><span class="glyph orders">⌑</span>Pesanan</button>
-    <button class="appicon" onclick="openApp('settings')"><span class="glyph settings">⚙</span>Pengaturan</button>
-    <button class="appicon" onclick="openApp('phone')"><span class="glyph phoneapp">☎</span>Telepon</button>
-   </div>
-   <div class="appdock"><span>◉</span><span>▧</span><span>▤</span><span>⚙</span></div>
-  </section>
-  <section class="screen" id="whatsappScreen">
-   <div class="sectiontop"><button class="back" onclick="goHome()">‹</button><div><h2>WhatsApp</h2><div class="sub">Pesan pribadi & grup</div></div></div>
-   <div class="chatlist" id="chatList"></div>
-  </section>
-  <section class="screen chatview" id="chatScreen">
-   <div class="chathead"><button class="back" onclick="openApp('whatsapp')">‹</button><div class="avatar" id="chatAvatar">V</div><div><b id="chatTitle">Vivi</b><div class="sub" id="chatStatus">online</div></div></div>
-   <div class="chatbody" id="chatBody"></div><div class="typing" id="typing"></div>
-   <div class="choices" id="choices"></div>
-   <div class="chatinput"><div class="fakeinput" id="fakeInput">Pesan</div><button class="send" onclick="toast('Info','Kolom pesan simulasi. Pilih respons yang tersedia di atas.')">➤</button></div>
-  </section>
-  <section class="screen" id="galleryScreen">
-   <div class="sectiontop"><button class="back" onclick="goHome()">‹</button><div><h2>Galeri</h2><div class="sub">Terakhir diperbarui otomatis</div></div></div>
-   <div class="card"><h3>Terbaru</h3><div id="galleryItems"><div class="photo">📚 Foto materi kuliah · 18.42</div><div class="photo">📸 Screenshot pembagian tugas · 20.06</div><div class="photo">📝 Draft BAB 3 · 20.51</div></div></div>
-   <div class="card"><h3>Album: Kampus & tugas</h3><p>12 foto · Sinkronisasi terakhir 20.58</p></div>
-  </section>
-  <section class="screen" id="notesScreen">
-   <div class="sectiontop"><button class="back" onclick="goHome()">‹</button><div><h2>Catatan</h2><div class="sub">Semester 5 · pribadi</div></div></div>
-   <div class="card"><h3>To-do list minggu ini</h3><div class="noteitem">□ Revisi BAB 3 — metode analisis</div><div class="noteitem">□ Rapikan slide presentasi Kelompok 4</div><div class="noteitem">□ Cari jurnal pendukung parameter kimia</div><div class="noteitem">□ Kirim file ke Iza sebelum 09.00</div><div class="noteitem">□ Beli refill printer & makan</div></div>
-   <div class="card"><h3>Catatan kecil</h3><p>Kalau panik, jangan buru-buru. Cek kunci pintu. Hubungi Vivi.</p><p><b>Kode darurat lama:</b> “BAB 3 BELUM DIKUNCI.”</p><p class="sub">Petunjuk: kode bisa dikirim sebagai kalimat biasa di grup yang tepat.</p></div>
-  </section>
-  <section class="screen" id="ordersScreen">
-   <div class="sectiontop"><button class="back" onclick="goHome()">‹</button><div><h2>Riwayat Pesanan</h2><div class="sub">Aplikasi antar & e-commerce</div></div></div>
-   <div class="card"><h3>Pesanan terbaru</h3><div class="orderline"><span>Es kopi susu oat · 1 item<br><small class="sub">Dipesan 22.17</small></span><span class="pill" id="orderStatus">Tidak dikenal</span></div><div class="orderline"><span>Alamat antar<br><small class="sub">Pos satpam Kos Mustika</small></span><b>—</b></div><p id="orderDetail">Tidak ada transaksi yang kamu ingat.</p></div>
-   <div class="card"><h3>Aktivitas akun</h3><p>21.02 · Aplikasi dibuka dari perangkat ini.</p><p id="loginAlert">Belum ada aktivitas mencurigakan.</p></div>
-  </section>
-  <section class="screen" id="settingsScreen">
-   <div class="sectiontop"><button class="back" onclick="goHome()">‹</button><div><h2>Pengaturan</h2><div class="sub">Perangkat & privasi</div></div></div>
-   <div class="card"><h3>Privasi</h3><p>Status kamera: <b id="camState">Tidak aktif</b></p><p>Status mikrofon: <b id="micState">Tidak aktif</b></p><p>Perangkat tertaut: 1 perangkat dikenal</p></div>
-   <div class="card"><h3>Keamanan akun</h3><p id="securityState">Tidak ada peringatan keamanan.</p><button class="choice" onclick="toast('Pemeriksaan keamanan','Pemeriksaan gagal dimuat. Coba lagi nanti.')">Periksa keamanan</button></div>
-  </section>
-  <section class="screen" id="phoneScreen">
-   <div class="sectiontop"><button class="back" onclick="goHome()">‹</button><div><h2>Telepon</h2><div class="sub">Panggilan terbaru</div></div></div>
-   <div class="card"><h3>Terbaru</h3><p>Vivi · panggilan tak terjawab (21.04)</p><p>Nomor tidak dikenal · 1 panggilan (22.59)</p><p id="phoneExtra">Belum ada panggilan lain.</p></div>
-   <div class="card"><h3>Kontak darurat</h3><p>Vivi — Sahabat</p><p>Om — Penjaga Kos Mustika</p></div>
-  </section>
-  <section class="screen" id="endScreen">
-   <div class="eyebrow">AFTER 21:15 · SELESAI</div><div class="endingicon" id="endingIcon">✦</div><h1 class="endingtitle" id="endingTitle">Ending</h1><p id="endingText" style="font-size:12px;line-height:1.65;color:#c4cad5"></p>
-   <div class="card"><h3>Jejak pilihanmu</h3><p id="endingStats"></p></div>
-   <button class="restart" onclick="restart()">Mainkan ulang</button><button class="restart secondary" onclick="restart(true)">Coba ending lain</button>
-  </section>
- </main>
- <div class="homebar" id="homebar"></div>
+<div id="stage"><div id="phone">
+<div id="sb"><span id="sbT">21.15</span><span class="sbr"><i class="dotc" id="dc"></i><i class="dotc" id="dm2"></i><span id="sg">5G ▂▄▆█</span><span id="bp">42</span><span class="bt" id="btb"><b id="bl" style="width:42%"></b></span></span></div>
+<div id="prg"><span id="pl"></span><span id="pd"></span></div>
+<div id="bn" class="glass" role="button"></div>
+<div id="dm"></div><div id="gl"></div>
+<button id="hb" aria-label="Kembali ke layar utama"><i></i></button>
+
+<!-- INTRO -->
+<section id="intro" class="scr on" style="align-items:center;justify-content:center;text-align:center;padding:30px;gap:14px;z-index:100">
+  <div class="dim" style="font-size:12px;letter-spacing:.2em">INTERACTIVE AU · PSYCHOLOGICAL THRILLER</div>
+  <h1 style="font-size:30px;margin:0;line-height:1.15">Malam di<br><span style="color:var(--red)">Kos Mustika</span></h1>
+  <p class="dim" style="font-size:13px;line-height:1.6;max-width:290px"><b style="color:#e9edef">Peringatan konten:</b> penguntitan, peretasan privasi, dan ketegangan psikologis. Tidak ada kekerasan grafis. Kamu berperan sebagai <b style="color:#e9edef">Elisha</b>, 21.15 sampai lewat tengah malam.</p>
+  <button class="tg" id="oLow" style="max-width:290px"><span>Kurangi efek glitch</span><b>Mati</b></button>
+  <button class="tg" id="oFast" style="max-width:290px"><span>Mode cepat (jeda singkat)</span><b>Mati</b></button>
+  <button class="pill" id="start">Mulai</button>
+  <div id="fnd" class="dim" style="font-size:12px"></div>
+</section>
+
+<!-- LOCK -->
+<section id="lock" class="scr wall top pad" style="align-items:center;text-align:center">
+  <div class="dim" style="font-size:15px;margin-top:20px">Selasa, 14 Oktober</div>
+  <div id="lt" style="font-size:78px;font-weight:600;line-height:1;letter-spacing:-.03em">21.15</div>
+  <div style="width:calc(100% - 32px);margin-top:28px;display:flex;flex-direction:column;gap:8px;text-align:left">
+    <div class="glass"><b style="font-size:13px">Kelompok 4 Matkul</b><div class="dim" style="font-size:13px">Iza: GUYSSS ingetin ya revisi BAB 3…</div></div>
+    <div class="glass"><b style="font-size:13px">Vivi</b><div class="dim" style="font-size:13px">Sha, udah di kos? Jangan lupa makan ya</div></div>
+    <div class="glass"><b style="font-size:13px">Kos Mustika</b><div class="dim" style="font-size:13px">Om Kos: Gerbang depan dikunci pukul 22.30</div></div>
+  </div>
+  <div style="flex:1"></div>
+  <button class="pill" id="unl">Buka kunci</button>
+</section>
+
+<!-- HOME -->
+<section id="home" class="scr wall top pad" style="padding-left:20px;padding-right:20px">
+  <div class="glass" style="text-align:center"><div class="dim" style="font-size:12px">Kamar 6 · Lantai 2 · Kos Mustika</div><div id="ht" style="font-size:40px;font-weight:300">21.15</div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;margin-top:28px;justify-items:center">
+    <button data-open="wa" aria-label="WhatsApp" class="flex flex-col items-center gap-1" style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="ic" style="background:#1fa855">💬<span class="bd" id="bw"></span></div><span style="font-size:11px">WhatsApp</span></button>
+    <button data-open="gal" aria-label="Galeri" style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="ic" style="background:#fff">🌸<span class="bd" id="bg2"></span></div><span style="font-size:11px">Galeri</span></button>
+    <button data-open="nts" aria-label="Catatan" style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="ic" style="background:linear-gradient(#ffd75e 0 28%,#fffbe8 28%)">📝</div><span style="font-size:11px">Catatan</span></button>
+    <button data-open="ods" aria-label="Pesanan" style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="ic" style="background:#f4693a">🛵<span class="bd" id="bo"></span></div><span style="font-size:11px">Pesanan</span></button>
+  </div>
+  <div style="flex:1"></div>
+  <div class="dim" style="text-align:center;font-size:12px;padding:0 20px">Sistem: semua aplikasi bisa dibuka kapan saja. Cerita berjalan terus.</div>
+</section>
+
+<!-- WHATSAPP -->
+<section id="wa" class="scr">
+  <div id="wList" class="v top pad"><div style="font-size:24px;font-weight:700;padding:0 16px 8px">WhatsApp</div><div id="thr" class="sc"></div></div>
+  <div id="wChat" class="v top" style="display:none">
+    <div class="wh"><button class="bk" id="cbk" aria-label="Kembali">‹</button><div class="av" id="ca"></div><div><b id="cn"></b><div id="cs" class="dim" style="font-size:12px"></div></div></div>
+    <div id="cb" class="sc v" style="flex:1;gap:6px;padding:12px"></div>
+    <div id="chs" class="chs" style="display:none"></div>
+    <div class="inp"><input id="ci" placeholder="Pilih balasan di atas ↑" readonly aria-label="Kolom ketik"></div>
+  </div>
+</section>
+
+<section id="gal" class="scr"><div class="v top pad"><div style="font-size:24px;font-weight:700;padding:0 16px 8px">Foto</div><div id="gr" class="gr sc" style="align-content:start;flex:1"></div></div></section>
+<section id="nts" class="scr">
+  <div id="nList" class="v top pad"><div style="font-size:24px;font-weight:700;padding:0 16px 8px;color:#ffd75e">Catatan</div><div id="nl" class="sc"></div></div>
+  <div id="nDet" class="v top pad" style="display:none"><button class="bk" id="nbk" aria-label="Kembali">‹</button><div class="sc" style="padding:6px 20px"><div id="nt" style="font-size:22px;font-weight:700"></div><div id="nx" style="white-space:pre-wrap;line-height:1.6;font-size:15.5px;margin-top:10px"></div></div></div>
+</section>
+<section id="ods" class="scr"><div class="v top pad"><div style="font-size:24px;font-weight:700;padding:0 16px 8px">Riwayat Pesanan</div><div id="ol" class="sc"></div></div></section>
+
+<!-- ENDING -->
+<section id="end" class="scr" style="justify-content:center;padding:30px;gap:12px;text-align:center;z-index:98;background:#000">
+  <div id="et" style="font-size:24px;font-weight:700;color:var(--red)"></div>
+  <div id="el" style="display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.6"></div>
+  <div id="es" class="dim fl" style="font-size:12px;line-height:1.7"></div>
+  <button class="pill fl" id="rs" style="align-self:center">Coba Ending Lain</button>
+</section>
+
+<div id="bab" class="ov"><div class="dim" id="bn1" style="font-size:13px;letter-spacing:.3em"></div><h2 id="bn2"></h2><div class="dim" id="bn3" style="font-size:13px"></div></div>
+<div id="md" class="ov"><div style="font-size:42px" id="mi">⚠️</div><b id="mtt" style="font-size:19px"></b><div id="mtx" class="dim" style="font-size:14px;line-height:1.5"></div><div id="mimg"></div><button class="pill" id="mx">Tutup</button></div>
 </div></div>
+
 <script>
-// ============================================================
-// AFTER 21:15 — Interactive AU
-// Seluruh dialog, pilihan, dan kondisi cerita dapat diedit di sini.
-// ============================================================
-const $ = id => document.getElementById(id);
-const state = {
-  unlocked:false, stage:1, minute:0, battery:42, network:true, currentChat:null,
-  flags:{askedVivi:false,checkedOrder:false,checkedNotes:false,contactedGroup:false,contactedOm:false,codeSent:false,doorOpened:false,negotiated:false,panic:false,helped:false,photoSeen:false,blocked:false},
-  seen:{}, history:[]
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+const OPT={low:false,fast:false},FOUND=new Set();
+let S,LOG,UN,PEND,TH,PH,OD,Q,mid=0,cur="intro",openT=null,runId=0,toastT;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*(OPT.fast?.35:1)));
+const rnd=(a,b)=>a+Math.random()*(b-a),NW="+62 812-1717-0707";
+
+/* ======================================================================
+   DATA CERITA — edit di sini. Format beat:
+   ["m",thread,pengirim,teks]            pesan masuk     ["u",thread,teks] pesan Elisha otomatis
+   ["vn",thread,pengirim,durasi,teks]    voice note      ["c",thread,[opsi...]] pilihan
+   opsi = [label, kirim("" = label, null = tidak kirim), flag, beat-lanjutan, stop]  (ada opsi stop => menu berulang)
+   ["sys",judul,teks] banner sistem  ["pop",judul,teks] pop-up  ["gl"] glitch  ["dim"] layar meredup
+   ["t","hh.mm"] jam  ["b",%] baterai  ["sig","5G|4G|none"]  ["cam",0|1]  ["typ",thread,teks] Wonwoo mengetik di kolom Elisha
+   ["del",thread] hapus pesan terakhir Elisha  ["photo",id] ["ord",id]  ["bab",n,judul]  ["w",ms]  ["end"]
+   thread: g=Kelompok 4 Matkul, k=Kos Mustika, v=Vivi, w=nomor tak dikenal (Wonwoo)
+   ====================================================================== */
+const D={
+TH:{g:{n:"Kelompok 4 Matkul",e:"👩‍🎓",grp:1,mem:"Iza, Ririz, Naya, Lea, kamu"},k:{n:"Kos Mustika",e:"🏠",grp:1,mem:"Om Kos, Kak Dinda, Tari, kamu"},v:{n:"Vivi",e:"💛"},w:{n:NW,e:"❔"}},
+COL:{Iza:"#53bdeb",Ririz:"#f4a83a",Naya:"#e86aa8",Lea:"#9b7bf0","Om Kos":"#7fd16a","Kak Dinda":"#f08a5d",Tari:"#4ac7b0"},
+BAB:["","Sore Menjelang Malam","Kejanggalan Kecil","Kontak Pertama","Penyadapan Terungkap","Eskalasi & Teka-Teki","Klimaks"],
+NOTES:[
+{t:"To-do UAS Semester 5",x:"☐ Revisi BAB 3 (Pak Dosen) — deadline besok 08.00\n☐ Slide 5–9 (tema ungu dari Lea)\n☐ Upload ke Moodle\n☐ Print lembar pengesahan\n☑ Beli kopi\n☐ Tidur sebelum jam 1 (mustahil)"},
+{t:"Kode darurat (JANGAN SEBAR)",x:"Disepakati offline sama Vivi dan Iza.\n\nKalau suatu hari aku dalam bahaya tapi nggak bisa ngomong jelas, aku tulis ini di grup Kelompok 4:\n\n  “slide 7 ungu aja ya”\n\nSiapa pun yang baca: JANGAN balas di grup. Langsung telepon Om kos dan hubungi polisi.\n\n(Catatan ini cuma ada di HP, bukan di WhatsApp.)"},
+{t:"Nomor penting",x:"Om Kos: 0812-xxxx-0066 (pos satpam)\nKak Dinda: kamar 4 (sebelah kiri)\nTari: kamar 5 (sebelah kanan)\nVivi: kos Anggrek, 10 menit jalan\nSatpam kampus: ext. 117"},
+{t:"Playlist 'Lofi Kos'",x:"Lagu-lagu buat nugas (judul fiktif):\n• Hujan di Jendela Lantai Dua\n• Kopi Kedua\n• Revisi Tanpa Akhir"}],
+ORD:{
+a1:{n:"Ayam Geprek Level 3",d:"Kemarin · Rp 22.000 · Selesai",o:1},a2:{n:"Es Kopi Susu (2x)",d:"Senin · Rp 36.000 · Selesai",o:1},
+x1:{n:"Boba Brown Sugar + Roti Bakar Cokelat Keju",d:"Hari ini 22.12 · Diantar ke Pos Satpam Kos Mustika",sus:1,det:"Dipesan lewat: perangkat terhubung (W-PHONE 17)\nCatatan untuk driver: “Jangan sebut nama pengirim.”\nPembayaran: akunmu (tertaut otomatis)\nStatus: ⚠ Tidak dikenali"}},
+PH:{
+t1:{c:"Jadwal UAS (screenshot)",s:"#27495a",e:"📅",o:1},t2:{c:"BAB 3 halaman 12",s:"#3a4a2e",e:"📄",o:1},t3:{c:"Kopi + laptop",s:"#4a3a2a",e:"☕",o:1},t4:{c:"Meme dosen",s:"#443557",e:"😂",o:1},
+door:{c:"IMG_0006.jpg · Pintu kamar 6 dari luar",s:"#0c1417",e:"🚪",info:"Diambil 00.07 · Perangkat: W-PHONE 17"},
+street:{c:"IMG_0007.jpg · Jalan depan kos",s:"#0b0f14",e:"🌫️",info:"Diambil 3 menit lalu · Perangkat: W-PHONE 17"}},
+RESP:{
+e1:"Bab 1 · sore menjelang malam",
+END:{
+safe:{t:"True Safe Ending · Terbongkar & Selamat",l:["00.52 — Ketukan itu berhenti. Dari bawah terdengar suara Om dan banyak langkah: warga dan satpam.","Iza dan Vivi sudah menelepon Om dan polisi sejak “slide 7 ungu” terkirim.","Wonwoo kabur lewat tangga belakang. Di pos satpam, ponselnya tertinggal, lengkap dengan jejak penyadapan.","01.00 — HP Elisha mati. Tapi untuk pertama kalinya malam itu, ia tidak sendirian."]},
+tense:{t:"Tense Escape Ending · Lolos Sementara",l:["Elisha menahan napas di balik pintu yang terkunci.","Kak Dinda dan Tari akhirnya mengetuk tiga kali. Mereka bertiga bertahan di kamar 4 sampai langit memutih.","HP Elisha mati total pukul 01.00. Sebelum padam, satu pesan terakhir masuk:","“Kita belum selesai, Sha.”"]},
+manip:{t:"Manipulation Ending · Terjebak Permainan",l:["Elisha tidak membuka pintu. Tapi ia sudah memberikan hal yang lebih berbahaya: percakapan.","Wonwoo mencatat setiap kata. Setiap jeda. Setiap tarikan napas.","Semalaman hanya mereka berdua yang tahu apa yang terjadi di balik pintu itu.","Dan itu persis yang ia inginkan."]},
+bad:{t:"Bad Ending · Terperangkap",l:["Pintu terbuka sedikit. Lorong gelap. Tidak ada suara.","Layar HP berkedip: “Tidak ada layanan.” Lalu padam.","Di ponsel lain, di kamar yang berbeda, muncul tiga panggilan tak terjawab.","Vivi. Vivi. Vivi."]}}}
 };
-const chats = [
- {id:'group',name:'Kelompok 4 Matkul',avatar:'K4',preview:'Iza: BAB 3 jangan lupa yaa',time:'21.15'},
- {id:'vivi',name:'Vivi ♡',avatar:'V',preview:'Besok jadi ke perpus?',time:'21.12'},
- {id:'kos',name:'Kos Mustika',avatar:'KM',preview:'Om: gerbang dikunci 22.30',time:'21.10'},
- {id:'unknown',name:'Nomor tidak dikenal',avatar:'?',preview:'',time:'—'}
-];
-const scripts = {
- group:[
-  {from:'Iza',text:'Guys, reminder ya. Revisi BAB 3 dikumpulin besok pagi. Tolong jangan ada yang ngilang 😭'},
-  {from:'Ririz',text:'aku udah revisi dari tadi tapi dosennya minta alur metode dibalik lagi. aku mau jadi tanaman aja.'},
-  {from:'Naya',text:'tanaman juga perlu fotosintesis, Riz. tetap ada deadline.'},
-  {from:'Lea',text:'WKWKWK. Elisha bagian metode udah aman belum? slide presentasi aku rapihin malam ini.'},
-  {from:'Elisha',text:'masih beresin bagian analisis. bentar lagi aku kirim yaa.' ,me:true},
-  {from:'Iza',text:'okee. jangan lupa backup file. kemarin drive-ku error.'}
- ],
- vivi:[
-  {from:'Vivi',text:'Shaaa, kamu udah sampai kos? Tadi hujan deres banget.'},
-  {from:'Elisha',text:'udah. baru rebahan bentar, masih harus buka laptop lagi 🥲',me:true},
-  {from:'Vivi',text:'besok jadi ke perpus jam 10? aku bawain print jurnalmu sekalian.'},
-  {from:'Elisha',text:'jadi. eh, Vi, aku mau cerita sesuatu tapi jangan diketawain.' ,me:true},
-  {from:'Vivi',text:'lah kenapa? cerita aja.'}
- ],
- kos:[
-  {from:'Om',text:'Info penghuni Kos Mustika. Gerbang depan dikunci pukul 22.30 tepat. Kalau pulang lewat jam itu, kabari Om dulu.'},
-  {from:'Kak Dinda',text:'Lampu lorong lantai 2 masih redup ya, Om? tadi aku hampir salah masuk kamar 😭'},
-  {from:'Om',text:'Iya, besok teknisi datang. Untuk malam ini hati-hati kalau lewat lorong.'},
-  {from:'Tari',text:'noted Om, makasih.'}
- ],
- unknown:[]
-};
-const stages = {
-  1:{time:'21:15',title:'Sore Menjelang Malam'},
-  2:{time:'22:15',title:'Kejanggalan Kecil'},
-  3:{time:'23:00',title:'Kontak Pertama'},
-  4:{time:'23:45',title:'Penyadapan Terungkap'},
-  5:{time:'00:20',title:'Eskalasi & Teka-Teki'},
-  6:{time:'00:50',title:'Klimaks'}
-};
-function unlockPhone(){state.unlocked=true;show('homeScreen');toast('WhatsApp','Iza mengirim 2 pesan baru di Kelompok 4 Matkul.');}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
-function goHome(){state.currentChat=null;show('homeScreen');}
-function openApp(name){const map={whatsapp:'whatsappScreen',gallery:'galleryScreen',notes:'notesScreen',orders:'ordersScreen',settings:'settingsScreen',phone:'phoneScreen'};show(map[name]);if(name==='whatsapp')renderChatList();}
-function renderChatList(){
- $('chatList').innerHTML='';
- chats.forEach(c=>{const b=document.createElement('button');b.className='chatrow';b.innerHTML=`<span class="avatar">${c.avatar}</span><span class="chatmeta"><b>${c.name}</b><small>${c.preview||'Pesan baru'}</small></span><span class="timehint">${c.time}</span>`;b.onclick=()=>openChat(c.id);$('chatList').appendChild(b);});
-}
-function openChat(id){
- state.currentChat=id;const c=chats.find(x=>x.id===id);$('chatTitle').textContent=c.name;$('chatAvatar').textContent=c.avatar;$('chatStatus').textContent=id==='unknown'?'nomor tidak tersimpan':'online';$('chatBody').innerHTML='';
- const messages=scripts[id]||[];
- messages.forEach(m=>addBubble(m.text,m.me?'me':'them',m.from));
- $('choices').innerHTML='';$('typing').textContent='';
- show('chatScreen');renderChoices(id);
-}
-function addBubble(text,who='them',name=''){
- const d=document.createElement('div');d.className='bubble '+who;d.innerHTML=(name?`<b style="font-size:10px;color:#c4b8ef">${escapeHtml(name)}</b><br>`:'')+escapeHtml(text)+`<span class="stamp">${clockText()} ${who==='me'?'✓✓':''}</span>`;$('chatBody').appendChild(d);$('chatBody').scrollTop=$('chatBody').scrollHeight;
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function addChoice(label,fn,disabled=false){const b=document.createElement('button');b.className='choice';b.textContent=label;b.disabled=disabled;b.onclick=fn;$('choices').appendChild(b);}
-function renderChoices(id){
- if(id==='group'){
-  addChoice('Balas: “Aku kirim revisi sebentar lagi.”',()=>{addBubble('Aku kirim revisi sebentar lagi ya.','me','Elisha');addBubble('Sip, kami tunggu. Jangan lupa istirahat juga.','them','Iza');state.flags.contactedGroup=true;});
-  addChoice('Kirim kode samar: “BAB 3 BELUM DIKUNCI.”',()=>{addBubble('BAB 3 BELUM DIKUNCI. Kalau ada yang baca ini, tolong cek aku.','me','Elisha');state.flags.contactedGroup=true;state.flags.codeSent=true;toast('Pesan terkirim','Satu orang di grup menandai pesanmu.');});
-  addChoice('Kembali ke daftar chat',()=>openApp('whatsapp'));
- } else if(id==='vivi'){
-  addChoice('Cerita soal perasaan diawasi akhir-akhir ini.',()=>{state.flags.askedVivi=true;addBubble('Akhir-akhir ini aku ngerasa kayak ada yang ngikutin. Di kampus, pas pulang juga. Mungkin aku capek, tapi rasanya aneh.','me','Elisha');typingThen('Vivi','Sha, aku nggak mau bikin kamu tambah takut. Tapi jangan anggap remeh kalau kamu merasa nggak aman. Kunci pintu, ya. Besok kita cari tahu bareng.');});
-  addChoice('Tanya apakah Vivi tahu siapa yang mengirim minuman.',()=>{state.flags.askedVivi=true;addBubble('Kamu ada pesen minuman ke kos aku nggak?','me','Elisha');typingThen('Vivi','Hah? Enggak. Aku bahkan baru selesai mandi. Jangan diminum dulu, Sha.');});
-  addChoice('Kirim kode darurat (jika sudah menemukan catatan).',()=>{if(state.flags.checkedNotes){state.flags.codeSent=true;state.flags.contactedGroup=true;addBubble('BAB 3 BELUM DIKUNCI. Jangan telepon dulu. Tolong hubungi Om.','me','Elisha');typingThen('Vivi','Oke. Aku paham ini bukan soal BAB 3. Aku hubungi Om sekarang.');state.flags.helped=true;}else{addBubble('Aku aman kok. Nanti aku cerita.','me','Elisha');}});
-  addChoice('Kembali',()=>openApp('whatsapp'));
- } else if(id==='kos'){
-  addChoice('Tanya Om soal titipan atas namamu.',()=>{addBubble('Om, ada titipan atas nama saya? Saya nggak merasa pesan apa-apa.','me','Elisha');typingThen('Om','Ada minuman di pos. Tidak ada nama pengirim. Jangan turun sendiri ya, Nak. Nanti Om cek.');state.flags.contactedOm=true;});
-  addChoice('Kirim kode samar di grup kos.',()=>{state.flags.codeSent=true;state.flags.contactedOm=true;addBubble('BAB 3 BELUM DIKUNCI. Om, boleh cek lorong lantai 2?','me','Elisha');typingThen('Om','Baik. Om naik sebentar lagi. Kamu tetap di kamar dan kunci pintunya.');});
-  addChoice('Kembali',()=>openApp('whatsapp'));
- } else if(id==='unknown'){
-  if(state.stage<3){addChoice('Nomor ini belum mengirim pesan.',()=>toast('Info','Belum ada pesan masuk dari nomor ini.'));}
-  else{
-   addChoice('“Kamu siapa? Dapat nomor aku dari mana?”',()=>unknownReply('Kamu siapa? Dapat nomor aku dari mana?','Kita pernah berpapasan. Kamu mungkin nggak ingat, tapi aku ingat.'),false);
-   addChoice('“Jangan hubungi aku lagi.”',()=>{state.flags.blocked=true;unknownReply('Jangan hubungi aku lagi.','Kamu selalu buru-buru menutup pintu sebelum tahu siapa yang mengetuk.');glitch();toast('WhatsApp','Gagal memblokir kontak. Coba lagi.');});
-   addChoice('Blokir nomor ini',()=>{state.flags.blocked=true;glitch();toast('Terjadi kesalahan','Pengaturan privasi tidak dapat dimuat.');addBubble('Permintaan blokir gagal.','them','Sistem');});
-   if(state.stage>=4)addChoice('“Kamu sedang di mana?”',()=>{state.flags.negotiated=true;unknownReply('Kamu sedang di mana?','Cukup dekat untuk tahu lampu kamarmu masih menyala. Jangan bikin ini lebih sulit, Sha.');});
-  }
-  addChoice('Kembali',()=>openApp('whatsapp'));
- }
-}
-function unknownReply(mine,reply){addBubble(mine,'me','Elisha');$('typing').textContent='sedang mengetik…';setTimeout(()=>{ $('typing').textContent='';addBubble(reply,'them','Nomor tidak dikenal');$('chatStatus').textContent='online';},950);}
-function typingThen(name,msg){$('typing').textContent=name+' sedang mengetik…';setTimeout(()=>{$('typing').textContent='';addBubble(msg,'them',name);},850);}
-function toast(title,msg){const old=document.querySelector('.toast');if(old)old.remove();const t=document.createElement('div');t.className='toast';t.innerHTML=`<b>${escapeHtml(title)}</b><small>${escapeHtml(msg)}</small>`;$('app').appendChild(t);setTimeout(()=>t.remove(),3600);}
-function glitch(){ $('phone').classList.add('glitch');setTimeout(()=>$('phone').classList.remove('glitch'),750);}
-function clockText(){return $('statusTime').textContent;}
-function setStage(n){
- state.stage=n;const t=stages[n].time;const [h,m]=t.split(':').map(Number);state.minute=h*60+m;
- $('statusTime').textContent=t;$('lockTime').textContent=t;
- $('batteryText').textContent=state.battery+'%';$('batteryFill').style.width=state.battery+'%';
- $('batteryFill').style.background=state.battery<15?'var(--red)':state.battery<25?'var(--yellow)':'var(--green)';
- $('batteryText').className=state.battery<15?'critical':'';
-}
-function advance(n){setStage(n);$('network').textContent=n>=5?'▮ 4G':n>=4?'▮▮ 4G':'▮▮▮ 4G';state.battery=Math.max(5,42-n*6);$('batteryText').textContent=state.battery+'%';$('batteryFill').style.width=state.battery+'%';}
-function triggerOrder(){
- state.flags.checkedOrder=true;$('orderStatus').textContent='Diantar';$('orderDetail').textContent='Pesanan dibuat dari akunmu, tetapi detail perangkat pemesan tidak tersedia.';toast('Pesanan diantar','Es kopi susu oat sudah diletakkan di pos satpam Kos Mustika.');}
-function addMysteryPhoto(){if(state.flags.photoSeen)return;state.flags.photoSeen=true;const p=document.createElement('div');p.className='photo mystery';p.innerHTML='▧<br>Foto baru · 23.51<br><small>IMG_2351.jpg</small>';p.onclick=()=>toast('Detail foto','Pintu kamar kosmu. Foto diambil dari lorong lantai 2, beberapa menit lalu.');$('galleryItems').prepend(p);$('loginAlert').textContent='23.52 · Galeri diakses dari sesi yang tidak dikenal.';$('securityState').textContent='Peringatan: sesi perangkat asing terdeteksi.';toast('Galeri diakses','Ada 1 foto baru yang tidak kamu ambil.');}
-function stageOne(){
- advance(1);openChat('group');toast('Kelompok 4 Matkul','Iza mengirim pengingat deadline BAB 3.');
- setTimeout(()=>{if(state.stage===1)toast('Kos Mustika','Om: Gerbang dikunci pukul 22.30. Lampu lorong lantai 2 redup.');},1800);
- addChoice('Lanjutkan malam, cek chat Vivi.',()=>{openChat('vivi');});
- addChoice('Buka grup Kos Mustika.',()=>{openChat('kos');});
- addChoice('Cek Catatan tugas semester 5.',()=>{state.flags.checkedNotes=true;openApp('notes');toast('Catatan','Ada kode darurat yang pernah kamu tulis.');});
- addChoice('Lewati dulu, lanjut ke 22.15.',()=>stageTwo());
-}
-function stageTwo(){
- advance(2);triggerOrder();$('lockNotif').textContent='Pesanan · Es kopi susu oat telah diantar ke pos satpam.';
- toast('Pesanan misterius','Kamu tidak merasa memesan apa pun.');
- // Pilihan selalu mengarah ke tahap berikutnya, tidak ada cabang buntu.
- show('homeScreen');
- setTimeout(()=>{if(state.stage===2){toast('Kos Mustika','Om: Ada minuman titipan tanpa nama pengirim.');}},1200);
- setTimeout(()=>{if(state.stage===2){openApp('whatsapp');addChoice('Tanya Vivi apakah dia yang mengirim.',()=>{state.flags.askedVivi=true;addBubble('Vi, kamu yang kirim minuman ke kos?','me','Elisha');typingThen('Vivi','Bukan aku. Jangan diminum dulu, ya. Aku serius.');stageThreePrompt();});addChoice('Tanya Om di grup kos.',()=>{state.flags.contactedOm=true;openChat('kos');addBubble('Om, titipannya dari siapa ya?','me','Elisha');typingThen('Om','Tidak ada nama. Om simpan dulu di pos. Jangan turun sendiri.');stageThreePrompt();});addChoice('Cek riwayat pesanan dan Catatan.',()=>{state.flags.checkedOrder=true;state.flags.checkedNotes=true;openApp('orders');toast('Riwayat pesanan','Transaksi dibuat dari akunmu. Kamu tidak mengenali pesanan ini.');stageThreePrompt();});}},1700);
-}
-function stageThreePrompt(){setTimeout(()=>{if(state.stage===2){addChoice('Lanjut ke pesan nomor tidak dikenal.',()=>stageThree());}},900);}
-function stageThree(){
- advance(3);openChat('unknown');addBubble('Hai, Elisha. Minumannya sudah sampai?','them','Nomor tidak dikenal');addBubble('Jangan begadang terlalu malam. Besok kamu ada jadwal ke perpustakaan, kan?','them','Nomor tidak dikenal');
- toast('Nomor baru','Pesan dari nomor yang tidak tersimpan.');
- setTimeout(()=>{if(state.stage===3){addBubble('Kamu pakai cardigan abu-abu hari ini. Tadi lengan kirinya sempat kena tinta, kan?','them','Nomor tidak dikenal');glitch();$('camera').style.display='inline';$('camState').textContent='Aktif tanpa izin';toast('Peringatan privasi','Akses kamera depan terdeteksi.');}},2200);
- addChoice('Balas dengan curiga.',()=>{addBubble('Kamu siapa?','me','Elisha');addBubble('Seseorang yang memperhatikan hal-hal kecil. Termasuk kebiasaanmu mengetuk meja kalau sedang menghitung.','them','Nomor tidak dikenal');});
- addChoice('Coba blokir nomor itu.',()=>{state.flags.blocked=true;glitch();toast('Gagal','Kontak tidak dapat diblokir.');addBubble('Kamu nggak perlu melakukan itu.','them','Nomor tidak dikenal');});
- addChoice('Jangan balas. Cerita ke Vivi.',()=>{state.flags.askedVivi=true;openChat('vivi');addBubble('Vi, ada nomor asing yang tahu detail tentang aku. Aku takut ini bukan kebetulan.','me','Elisha');typingThen('Vivi','Sha, kunci pintu. Aku telepon kamu sebentar lagi.');});
- addChoice('Lanjut ke 23.45.',()=>stageFour());
-}
-function stageFour(){
- advance(4);$('mic').style.display='inline';$('camera').style.display='inline';$('camState').textContent='Aktif';$('micState').textContent='Aktif';
- openChat('vivi');addBubble('Vi, aku serius. Ada yang kayaknya bisa lihat isi HP aku. Pesanku juga tadi berubah sendiri.','me','Elisha');
- toast('Pesan gagal terkirim','Satu pesan dihapus sebelum dibaca.');glitch();
- setTimeout(()=>{if(state.stage===4){const b=document.createElement('div');b.className='bubble them';b.innerHTML='Pesan ini telah dihapus.<span class="stamp">23:48</span>';$('chatBody').appendChild(b);addBubble('Sha? Pesan kamu kepotong. Kamu di kamar, kan?','them','Vivi');}},1000);
- setTimeout(()=>{if(state.stage===4){openChat('unknown');addBubble('Gak usah repot-repot cerita ke Vivi, Sha. Aku baca semuanya.','them','Nomor tidak dikenal');addBubble('Aku cuma ingin memastikan kamu baik-baik saja. Kamu sendirian, dan itu bikin aku khawatir.','them','Nomor tidak dikenal');addMysteryPhoto();}},2400);
- addChoice('Cek Galeri: ada foto baru.',()=>{openApp('gallery');state.flags.photoSeen=true;toast('Foto misterius','Foto pintu kamarmu diambil dari luar.');});
- addChoice('Hubungi Vivi lagi dan minta bantuan.',()=>{state.flags.askedVivi=true;state.flags.helped=true;openChat('vivi');addBubble('Vi, jangan balas detail lewat sini. Tolong hubungi Om. Ada orang yang mengawasi HP-ku.','me','Elisha');typingThen('Vivi','Aku paham. Aku hubungi Om dan tetap di telepon denganmu.');});
- addChoice('Lanjut ke 00.20.',()=>stageFive());
-}
-function stageFive(){
- advance(5);$('network').textContent='▮ 4G';$('batteryText').textContent='12%';$('batteryFill').style.width='12%';$('batteryFill').style.background='var(--red)';
- toast('Kos Mustika','Kak Dinda: lampu lorong lantai 2 mati total!');setTimeout(()=>toast('Kos Mustika','Om sedang cek sekring di bawah.'),1200);
- openChat('unknown');addBubble('Lampu lorong mati, ya? Jangan buka pintu. Aku sudah dekat.','them','Nomor tidak dikenal');addBubble('Matikan HP-mu. Biar nggak ada yang mengganggu kita.','them','Nomor tidak dikenal');
- $('phone').classList.add('dim');setTimeout(()=>$('phone').classList.remove('dim'),1200);
- // Puzzle: pilih satu jalur bantuan. Setiap jalur bisa menyelesaikan babak.
- addChoice('Puzzle A — Kirim kode “BAB 3 BELUM DIKUNCI” ke grup Kelompok 4.',()=>{state.flags.codeSent=true;state.flags.contactedGroup=true;state.flags.helped=true;openChat('group');addBubble('BAB 3 BELUM DIKUNCI. Iza, tolong hubungi Om Kos sekarang. Ini darurat.','me','Elisha');typingThen('Iza','Sha, kamu serius? Aku telepon Om sekarang. Ririz, cari nomor satpam!');toast('Kode dipahami','Iza menangkap ada sesuatu yang tidak beres.');stageSix();});
- addChoice('Puzzle B — Hubungi Om lewat grup Kos Mustika.',()=>{state.flags.contactedOm=true;state.flags.helped=true;state.flags.codeSent=true;openChat('kos');addBubble('Om, tolong naik ke lantai 2 sekarang. Ada orang di depan kamar saya.','me','Elisha');typingThen('Om','Jangan buka pintu. Om naik bersama satpam. Tetap di dalam.');stageSix();});
- addChoice('Puzzle C — Kirim kode ke Vivi, minta dia telepon bantuan.',()=>{state.flags.askedVivi=true;state.flags.helped=true;state.flags.codeSent=true;openChat('vivi');addBubble('BAB 3 BELUM DIKUNCI. Vi, tolong hubungi Om dan satpam. Jangan datang sendirian.','me','Elisha');typingThen('Vivi','Aku sudah telepon Om. Aku tetap di telepon denganmu, ya. Jangan buka pintu.');stageSix();});
- addChoice('Puzzle D — Hadapi Wonwoo sendiri dan ajak bicara.',()=>{state.flags.negotiated=true;openChat('unknown');addBubble('Kita bisa bicara, tapi jangan ganggu orang lain.','me','Elisha');addBubble('Akhirnya. Aku tahu kamu akan memilih bicara denganku.','them','Nomor tidak dikenal');stageSix();});
- addChoice('Panik, keluar kamar untuk mencari Om.',()=>{state.flags.panic=true;state.flags.doorOpened=true;stageSix();});
-}
-function stageSix(){
- advance(6);$('network').textContent='▯ Tidak ada layanan';$('batteryText').textContent='5%';$('batteryFill').style.width='5%';
- toast('Peringatan baterai','Baterai 5%. Langkah kaki terdengar di depan pintu.');
- openChat('unknown');addBubble('Tok. Tok.','them','23?');addBubble('Sha. Buka sebentar. Aku tahu kamu masih di sana.','them','Nomor tidak dikenal');
- addChoice('Tetap di dalam, jangan buka pintu. Tunggu bantuan.',()=>finishEnding());
- addChoice('Buka pintu karena panik ingin semuanya selesai.',()=>{state.flags.doorOpened=true;finishEnding();});
- addChoice('Bernegosiasi sendiri: minta dia pergi.',()=>{state.flags.negotiated=true;finishEnding();});
- addChoice('Panggil Om / penghuni kos dengan suara keras.',()=>{state.flags.contactedOm=true;state.flags.helped=true;finishEnding();});
-}
-function finishEnding(){
- let key,title,icon,desc;
- if(state.flags.doorOpened||state.flags.panic){key='bad';title='BAD ENDING — Sinyal Terputus';icon='◌';desc='Kamu membuka pintu sebelum memastikan siapa yang ada di luar. Lorong gelap menelan suara langkahmu. Ponsel terlepas dari tangan; layar menyala sekali, lalu kehilangan sinyal. Panggilan dari Vivi masuk berkali-kali, tetapi tak ada yang menjawab. Malam itu berhenti di nada sambung yang panjang.';}
- else if(state.flags.helped&&state.flags.codeSent&&(state.flags.contactedOm||state.flags.contactedGroup||state.flags.askedVivi)){key='safe';title='TRUE SAFE ENDING — Terbongkar & Selamat';icon='✦';desc='Kamu mundur dari pintu dan mengunci kait tambahan. Beberapa menit kemudian terdengar suara Om memanggil namamu dari ujung lorong, disusul Kak Dinda dan satpam lingkungan. Sosok di depan kamarmu berlari menuruni tangga belakang. Om memastikan kamu aman, sementara Vivi meminta semua bukti digital disimpan tanpa mengutak-atik ponsel. Untuk pertama kalinya malam itu, kamu tidak sendirian.';}
- else if(state.flags.negotiated){key='manipulation';title='MANIPULATION ENDING — Ruang yang Menyempit';icon='◒';desc='Kamu memilih bicara dengannya sendirian. Nada suaranya tetap tenang, seolah semua ini hanya percakapan biasa. Ia tidak memaksa masuk; ia hanya terus membuatmu menjawab, satu pertanyaan demi satu pertanyaan, sampai kamu lupa bahwa pintu kamarmu masih menjadi satu-satunya batas. “Kita bisa bicara lagi besok,” tulisnya. Kamu tahu itu bukan janji yang menenangkan.';}
- else {key='escape';title='TENSE ESCAPE ENDING — Sampai Pagi';icon='⌁';desc='Kamu bertahan di balik pintu terkunci. Kak Dinda dan Tari mendengar suara dari kamarmu, lalu berjaga di depan kamar sampai Om datang. Tidak ada yang berhasil melihat jelas siapa yang pergi. Ponselmu mati total sebelum pagi, menyisakan satu pesan terakhir di layar notifikasi: “Kamu pikir malam ini sudah selesai?”';}
- $('endingTitle').textContent=title;$('endingIcon').textContent=icon;$('endingText').textContent=desc;
- $('endingStats').textContent=`Babak tercapai: 6/6 · Kode darurat: ${state.flags.codeSent?'terkirim':'tidak terkirim'} · Bantuan luar: ${state.flags.helped?'dihubungi':'tidak dihubungi'} · Foto misterius: ${state.flags.photoSeen?'ditemukan':'belum dibuka'}.`;
- show('endScreen');$('camera').style.display='none';$('mic').style.display='none';$('network').textContent='▯';state.history.push(key);
-}
-function restart(alternate=false){
- state.stage=1;state.minute=0;state.battery=42;state.flags={askedVivi:false,checkedOrder:false,checkedNotes:false,contactedGroup:false,contactedOm:false,codeSent:false,doorOpened:false,negotiated:false,panic:false,helped:false,photoSeen:false,blocked:false};state.history=[];
- $('galleryItems').innerHTML='<div class="photo">📚 Foto materi kuliah · 18.42</div><div class="photo">📸 Screenshot pembagian tugas · 20.06</div><div class="photo">📝 Draft BAB 3 · 20.51</div>';
- $('camera').style.display='none';$('mic').style.display='none';$('loginAlert').textContent='Belum ada aktivitas mencurigakan.';$('securityState').textContent='Tidak ada peringatan keamanan.';$('camState').textContent='Tidak aktif';$('micState').textContent='Tidak aktif';
- $('network').textContent='▮▮▮ 4G';$('batteryText').textContent='42%';$('batteryFill').style.width='42%';setStage(1);show('lockScreen');
- if(alternate)toast('Rute alternatif','Coba pilihan yang berbeda. Petunjuk: Catatan menyimpan kode darurat.');
-}
-setStage(1);
+/* ===== BABAK 1 · 21.15–22.00 · Membangun dunia & rutinitas ===== */
+D.S1=[["bab",1],["t","21.15"],["b",42],["sig","5G"],
+["m","g","Iza","GUYSSS ingetin ya revisi BAB 3 dikumpul besok jam 8 pagi. Jangan ada yang ngaret 😭"],
+["m","g","Ririz","aku baru kelar 2 halaman dari 7 kak iza… revisi pak dosen tuh bukan revisi, itu reinkarnasi"],
+["m","g","Naya","wkwkwk reinkarnasi 💀 gue kena revisi di pendahuluan 12 kali"],
+["m","g","Lea","btw slide presentasi siapa yang pegang? aku udah bikin tema warna ungu biar kompak 🟣"],
+["m","g","Iza","Sha, kamu ambil slide 5–9 ya. Setuju?"],
+["c","g",[["Siap Za, slide 5–9 aku yang ambil 👌","",{task:1}],["Boleh, tapi aku butuh template dari Lea ya","",{task:1}],["Aku ambil, tapi slide 7 dibagi dua ya, kepalaku udah panas wkwk","",{task:1}]]],
+["m","g","Lea","Template ungu udah aku upload. Slide 7 itu bagian paling penting, jangan sampai kebalik ya"],
+["m","g","Ririz","slide 7 doang yang aku takutin wkwk"],
+["m","g","Naya","kalian panik gue udah panik duluan 😂"],
+["m","v","Vivi","Sha, udah di kos? Jangan lupa makan ya. Tadi kamu cuma beli kopi doang 😤"],
+["c","v",[["Udah di kos, nanti aku pesan makan deh","",{}],["Males makan, deadline dulu","",{}],["Vivi cerewet banget ih 😆","",{}]]],
+["m","v","Vivi","Awas ya kalau maag kamu kambuh. Besok jadi ke perpus jam 10?"],
+["u","v","Jadi dong. Sekalian ketemu dosen."],
+["vn","v","Vivi","0:12","“Ya udah, besok aku bawain roti. Sha, jangan begadang, oke? Aku serius.”"],
+["m","v","Vivi","Eh, kamu kemarin bilang kayak diikutin di jalan pulang… udah mendingan?"],
+["c","v",[["Masih ngerasa gitu, Vi. Tadi ada motor yang jalan pelan di belakangku sampai depan kos","",{fear:1}],["Mungkin aku cuma kecapekan deh","",{}],["Aku nggak mau bahas, nanti makin kepikiran","",{}]]],
+["m","v","Vivi","Sha, kalau ada apa-apa kabarin aku langsung. Dan inget kode kita ya, yang di catatan. Jangan sampai lupa."],
+["u","v","Iya Vi. Aku inget."],
+["m","k","Om Kos","Selamat malam penghuni Kos Mustika. Gerbang depan dikunci tepat pukul 22.30. Yang belum pulang segera ya."],
+["m","k","Om Kos","Lampu lorong lantai 2 sedang diperbaiki, agak redup. Hati-hati kalau jalan."],
+["m","k","Kak Dinda","Om, lampu lorongnya dari kemarin remang-remang, serem tau 😭"],
+["m","k","Tari","iya Om, tadi aku ke dapur sendirian mikirnya hantu"],
+["m","k","Om Kos","Besok pagi ditangani. Tolong pintu kamar dikunci ya."],
+["c","k",[["Siap Om, makasih infonya 🙏","",{}],["Om, nanti aku mau tanya soal keamanan kos ya","",{askom:1}],["👍","",{}]]],
+["m","g","Iza","Yang udah selesai bagiannya kabarin ya. Jangan tidur dulu 😤"],["w",600],["t","21.55"]];
+/* ===== BABAK 2 · 22.15–22.45 · Benih kecurigaan ===== */
+D.S2=[["bab",2],["t","22.15"],["b",38],
+["sys","Pesanan","Pesananmu telah diantar ke Pos Satpam Kos Mustika"],["ord","x1"],
+["m","k","Om Kos","Elisha, ada titipan minuman dari seseorang tanpa nama di pos satpam. Atas namamu."],
+["m","k","Kak Dinda","Wah Eli, ada yang ngirimin minuman nih 👀"],
+["m","k","Tari","secret admirer atau gimana nih"],
+["c","k",[["Aku nggak pesan apa-apa Om, sebentar aku cek dulu","",{doubt:1}],["Oh iya aku lupa, nanti aku ambil","",{lied:1}],["Om, isinya apa? Boleh difoto?","",{askom:1}]]],
+["m","k","Om Kos","Boba brown sugar dan roti bakar cokelat keju. Kesukaanmu, kan?"],
+["m","k","Kak Dinda","Eh itu favoritmu banget Eli. Siapa yang tahu ya 😳"],
+["u","k","…aku nggak pernah posting itu di mana-mana."],
+["c","v",[
+["Tanya Vivi: ada kirim minuman nggak?",null,{askv:1},[["u","v","Vi, kamu ada kirim minuman ke pos satpam kosku nggak?"],["m","v","Vivi","Hah? Nggak. Aku di kos, lagi nugas. Kok aneh."],["m","v","Vivi","Cek aplikasi pesananmu. Siapa tahu akunmu kebuka."]]],
+["Tanya grup kelompok",null,{askg:1},[["u","g","Guys, ada yang ngirimin minuman ke kosku nggak?"],["m","g","Ririz","wah fix secret admirer 😭"],["m","g","Naya","bukan gue sumpah. Cek akun lu jangan-jangan dibajak"],["m","g","Iza","Hati-hati ya Sha. Kalau nggak jelas jangan diminum."]]],
+["Cek aplikasi Pesanan sendiri",null,{chk:1},[["sys","Pesanan","Detail pesanan #XD-7712 kini terbuka. Buka aplikasi Pesanan untuk melihat."],["ord","x1d"]]],
+["Cukup. Lanjut aja.",null,{},[],1]]],
+["sys","Keamanan","Login dari perangkat baru: W-PHONE 17"],["gl"],
+["m","g","Iza","Sha, kamu kelihatan online terus dari tadi. Tidur sana!"],["w",600],["t","22.45"]];
+/* ===== BABAK 3 · 23.00–23.30 · Masuknya Wonwoo ===== */
+D.S3=[["bab",3],["t","23.00"],["b",33],["sig","4G"],
+["m","w",NW,"Malam, Elisha. Maaf ganggu ya 🙂"],
+["m","w",NW,"Minumannya udah diminum belum? Brown sugar-nya jangan dibiarkan lama, nanti encer."],
+["m","w",NW,"Jangan begadang terlalu malam. Kamu kelihatan capek tadi sore."],
+["c","w",[["Siapa ini? Dapat nomorku dari mana?","",{ask:1}],["Makasih, tapi aku nggak kenal kamu. Ini siapa?","",{polite:1}],["Kamu yang kirim minuman itu? Jangan ganggu aku.","",{angry:1,panic:1}]]],
+["m","w",NW,"Aku Wonwoo. Anak kampus juga, beda jurusan. Kita pernah satu lift di gedung B."],
+["m","w",NW,"Nomormu ada di grup angkatan. Nggak apa-apa kan aku nyapa?"],
+["m","w",NW,"Kamu pakai kardigan abu-abu hari ini, kan? Yang kancing kedua dari bawah hilang."],
+["c","w",[
+["Dari mana kamu tahu itu?","",{ask2:1}],
+["Blokir nomor ini","",{blk:1},[["sys","Gagal","Tidak dapat memblokir kontak (E-403)."],["gl"],["m","w",NW,"Tombolnya nggak bakal jalan, Sha. Aku udah atur dari tadi."]]],
+["Aku kasih tahu Om kos soal kamu","",{threat:1},[["m","w",NW,"Silakan. Om kos nggak bakal lihat apa pun yang aku mau dia lihat. Santai aja."]]]]],
+["m","w",NW,"Aku cuma peduli. Kamu selalu ngerjain tugas sambil nyemil keripik pedas dan dengerin playlist 'Lofi Kos'."],
+["m","w",NW,"Kamu juga ngetuk-ngetuk meja tiga kali tiap mikir. Lucu."],
+["u","w","Berhenti."],
+["m","w",NW,"Aku nggak berhenti. Aku baru mulai, Sha."],["gl"],["w",600],["t","23.30"]];
+/* ===== BABAK 4 · 23.45–00.15 · Teror psikologis ===== */
+D.S4=[["bab",4],["t","23.45"],["b",27],
+["c","v",[["Vi, ada orang ngirim pesan aneh. Dia tahu semua tentang aku. Aku takut banget.","",{told:1}],["Vi, kamu masih bangun? Aku butuh kamu","",{told:1}]]],
+["w",1800],["del","v"],["gl"],
+["m","v","Vivi","Sha, kamu kirim apa tadi? Yang kebaca cuma “Vi, a-aku…”"],
+["m","v","Vivi","Maaf, p-pesan kamu t-terpo—tong… coba kirim lagi?"],
+["m","w",NW,"Gak usah repot-repot cerita ke Vivi, Sha. Aku baca semuanya."],
+["sys","Galeri","1 foto baru ditambahkan ke Galeri"],["photo","door"],
+["pop","Akses Kamera","Kamera depan sedang digunakan oleh aplikasi yang tidak dikenal."],["cam",1],
+["m","w",NW,"Pintu kamarmu bagus ya. Nomor 6, cat putih, ada stiker kecil di bawah gagangnya."],
+["c","w",[
+["Buka Galeri dan lihat fotonya","",{saw:1},[["sys","Galeri","Foto diambil 2 menit lalu oleh perangkat W-PHONE 17."]]],
+["Tutup kamera depan pakai plester","",{tape:1},[["cam",0],["m","w",NW,"Pintar. Tapi aku punya cara lain buat lihat kamu."]]],
+["Matikan Wi-Fi dan data","",{},[["sig","none"],["w",1500],["sig","4G"],["m","w",NW,"Nggak ngaruh, Sha. Aku udah di dalam perangkatmu."]]],
+["Intip lewat lubang kunci","",{peek:1,panic:1},[["sys","Suara","Terdengar langkah pelan di lorong."],["gl"]]]]],
+["typ","w","jangan telepon siapa-siapa"],
+["m","w",NW,"Kamu kelihatan pucat malam ini. Minum airnya."],
+["sys","Galeri","1 foto baru ditambahkan ke Galeri"],["photo","street"],
+["m","w",NW,"Itu jalan depan kosmu 3 menit lalu. Aku di sana tadi. Sekarang aku lebih dekat."],["dim"],["w",600],["t","00.15"]];
+/* ===== BABAK 5 · 00.20–00.45 · Eskalasi & mini-puzzle sandi ===== */
+D.S5=[["bab",5],["t","00.20"],["b",19],
+["m","k","Kak Dinda","LAMPU LORONG MATI TOTAL 😭😭 gelap banget di sini"],
+["m","k","Tari","aku denger langkah di tangga deh. Atau cuma perasaanku??"],
+["m","k","Om Kos","Tenang semua. Om cek sekring di bawah dulu. Kunci pintu kalian."],
+["m","w",NW,"Udah gelap, kan? Aku suka gelap. Nggak ada yang ganggu."],
+["m","w",NW,"Buka pintunya, Sha. Atau matikan HP-mu biar nggak ada yang ngeganggu kita."],
+["typ","w","aku udah dekat banget"],
+["m","w",NW,"Aku bisa baca semua yang kamu ketik di WhatsApp. Semuanya. Jangan coba-coba."],
+["c","w",[
+["Kirim sandi darurat ke grup Kelompok 4",null,{},[["c","g",[
+ ["slide 7 ungu aja ya","",{code:1},[["m","g","Iza","oke sha, noted 👍"],["m","w",NW,"Slide 7… ungu? Kamu nugas di jam segini? Rajin banget."]]],
+ ["tolong aku diikutin orang gila, panggil Om","",{exposed:1},[["del","g"],["m","w",NW,"Aku udah hapus. Jangan cari perhatian, Sha."],["gl"]]],
+ ["revisi bab 3 udah di-ACC kok","",{},[["m","g","Ririz","hah?? kapan?? gue belum 😭"]]],
+ ["slide 7 hijau aja ya","",{exposed:1},[["m","g","Iza","hijau? bukannya ungu?"],["m","w",NW,"Hijau, ungu… kamu main teka-teki, Sha?"]]]]]]],
+["Pancing Om naik ke lantai 2 lewat grup kos",null,{},[["c","k",[
+ ["Om, kayaknya ada suara di tangga lantai 2 deh. Cek tangga atas juga ya Om 🙏","",{om:1},[["m","k","Om Kos","Oke Nak, Om bawa senter dan naik sekarang."]]],
+ ["Om, tolong ada orang jahat di depan kamarku!","",{exposed:1},[["del","k"],["m","w",NW,"Lucu. Om-mu nggak bakal lihat itu."],["gl"]]],
+ ["👍","",{}]]]]],
+["Hubungi Kak Dinda & Tari tanpa menyebut Wonwoo",null,{},[["c","k",[
+ ["Kak Dinda, boleh pinjam charger? Aku ke kamar kakak bentar lagi ya","",{nb:1},[["m","k","Kak Dinda","Boleh Eli. Ketuk 3x ya, nanti aku buka."],["m","k","Tari","aku juga di kamar kok, jaga-jaga 🥲"]]],
+ ["Kak Dinda, Tari, ada stalker di depan kamarku","",{exposed:1},[["del","k"],["m","w",NW,"Pesannya hilang sendiri ya? Sayang sekali."],["gl"]]],
+ ["Nanti aja deh","",{}]]]]],
+["Cukup. Aku tunggu dan lihat dulu",null,{},[],1]]],
+["t","00.40"],["b",9],["sig","none"],["gl"],["dim"],
+["m","w",NW,"Aku di depan pintu, Sha."],["sys","Suara","Langkah kaki pelan terdengar di depan kamarmu."],["w",800]];
+/* ===== BABAK 6 · 00.50–01.00 · Klimaks & 4 cabang ending ===== */
+D.S6=[["bab",6],["t","00.50"],["b",6],["sig","4G"],
+["sys","Suara","Langkah kaki berhenti tepat di depan pintu kamar."],
+["m","w",NW,"(ketukan pelan, tiga kali)"],["m","w",NW,"Sha."],["m","w",NW,"Aku tahu kamu belum tidur."],
+["c","w",[
+["Tahan napas, tetap di dalam, dan tunggu bantuan","",{act:"wait"}],
+["Bicara lewat pintu, coba bernegosiasi dengan Wonwoo","",{act:"nego"},[["m","w",NW,"Aku nggak mau menyakitimu. Aku cuma mau kamu lihat aku."],["m","w",NW,"Kamu nggak perlu siapa-siapa lagi, Sha. Cukup aku."]]],
+["Buka pintu sedikit buat lihat siapa dia","",{act:"open"}]]],
+["end"]];
+
+/* ============ MESIN CERITA ============ */
+function fresh(){S={t:"21.15",bat:42,sig:"5G",cam:0,bab:1,f:{}};mid=0;LOG={g:[],k:[],v:[],w:[]};UN={};PEND=null;TH={g:{on:1},k:{on:1},v:{on:1},w:{on:0}};PH=["t1","t2","t3","t4"].map(i=>({id:i,nw:0}));OD=["a1","a2"].map(i=>({id:i,nw:0}));openT=null;
+ Q=[...D.S1,...D.S2,...D.S3,...D.S4,...D.S5,...D.S6];draw();$("#dm").style.opacity=0}
+const setf=f=>{for(const k in f){S.f[k]=typeof f[k]==="number"?(S.f[k]||0)+f[k]:f[k]}};
+function status(){$("#sbT").textContent=S.t;$("#lt").textContent=S.t;$("#ht").textContent=S.t;$("#bp").textContent=S.bat;$("#bl").style.width=S.bat+"%";$("#btb").classList.toggle("lo",S.bat<=15);
+ $("#sg").textContent=S.sig==="none"?"Tidak ada layanan":S.sig+(S.sig==="5G"?" ▂▄▆█":" ▂▄▆");$("#dc").classList.toggle("on",!!S.cam);$("#dm2").classList.toggle("on",!!S.cam);
+ $("#pl").textContent="Babak "+S.bab+"/6 · "+D.BAB[S.bab];$("#pd").innerHTML=[1,2,3,4,5,6].map(n=>`<i class="${n<=S.bab?"on":""}"></i>`).join("")}
+function badge(){const n=Object.values(UN).reduce((a,b)=>a+b,0)+(PEND?1:0),b=$("#bw");b.textContent=n;b.style.display=n?"grid":"none";
+ const g=PH.filter(p=>p.nw).length,gb=$("#bg2");gb.textContent=g;gb.style.display=g?"grid":"none";const o=OD.filter(p=>p.nw).length,ob=$("#bo");ob.textContent=o;ob.style.display=o?"grid":"none"}
+function gl(){if(OPT.low)return;const p=$("#phone");p.classList.add("gl");setTimeout(()=>p.classList.remove("gl"),650);navigator.vibrate&&navigator.vibrate(80)}
+function banner(t,x,onclick,sys){const e=$("#bn");e.className="glass on"+(sys?" sy":"");e.innerHTML=`<div style="font-size:22px">${sys?"⚠️":"💬"}</div><div style="min-width:0"><b style="font-size:13px">${t}</b><div class="dim" style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x}</div></div>`;
+ e.onclick=()=>{e.classList.remove("on");onclick&&onclick()};clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),4200)}
+function go(id){$("#"+cur).classList.remove("on");$("#"+id).classList.add("on");cur=id;$("#hb").classList.toggle("show",["wa","gal","nts","ods"].includes(id));
+ const f={home:()=>badge(),wa:rList,gal:rGal,nts:rNotes,ods:rOrd}[id];f&&f()}
+$$("[data-open]").forEach(b=>b.onclick=()=>{openT=null;go(b.dataset.open)});$("#hb").onclick=()=>{openT=null;go("home")};
+
+/* --- WhatsApp --- */
+const prev=t=>{const L=LOG[t];if(!L.length)return"";const m=L[L.length-1];return m.kind==="del"?"🚫 Pesan dihapus":m.kind==="vn"?"🎙️ Pesan suara":m.text};
+function rList(){$("#wChat").style.display="none";$("#wList").style.display="flex";openT=null;const l=$("#thr");l.innerHTML="";
+ Object.keys(D.TH).filter(t=>TH[t].on).forEach(t=>{const T=D.TH[t],b=h("button","row",`<div class="av">${T.e}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b>${T.n}</b><span class="dim" style="font-size:11px">${LOG[t].length?LOG[t][LOG[t].length-1].tm:""}</span></div><div class="dim" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${PEND&&PEND.tid===t?"⚡ Menunggu balasanmu…":prev(t)}</div></div>${UN[t]?`<span class="ud">${UN[t]}</span>`:""}`);
+  b.onclick=()=>openChat(t);l.append(b)})}
+$("#cbk").onclick=()=>{rList()};
+function ticks(m){return m.from==="me"?`<span class="tk ${m.tk>=3?"rd":""}">${m.tk>=2?"✓✓":"✓"}</span>`:""}
+function bub(m){const me=m.from==="me",w=m.from===NW,r=h("div","m "+(me?"me":"th")+(w?" wn":""));let inner="";
+ if(!me&&D.TH[m.tid].grp)inner+=`<div class="sn" style="color:${D.COL[m.from]||"#aaa"}">${m.from}</div>`;
+ if(m.kind==="del")inner+=`<span class="del">🚫 Pesan ini telah dihapus</span>`;
+ else if(m.kind==="vn")inner+=`<div class="vn"><button aria-label="Putar">▶</button><span class="wv">${Array.from({length:22},(_, i)=>`<i style="height:${4+((i*7)%13)}px"></i>`).join("")}</span><span style="font-size:11px">${m.x.dur}</span></div><div class="tr" style="display:none">${m.x.tr}</div>`;
+ else inner+=m.text;
+ const b=h("div","b",inner);r.append(b,h("div","mt",m.tm+ticks(m)));
+ if(m.kind==="vn"){const bt=b.querySelector("button");bt.onclick=()=>{const t=b.querySelector(".tr");t.style.display=t.style.display==="none"?"block":"none"}}return r}
+function drawChat(){const box=$("#cb");box.innerHTML="";LOG[openT].forEach(m=>box.append(bub(m)));box.scrollTop=box.scrollHeight}
+function openChat(t){openT=t;UN[t]=0;badge();$("#wList").style.display="none";$("#wChat").style.display="flex";$("#cn").textContent=D.TH[t].n;$("#ca").textContent=D.TH[t].e;$("#cs").textContent=D.TH[t].mem||(t==="w"?"nomor tidak dikenal":"online");drawChat();showCh()}
+function add(t,from,text,kind,x){const m={tid:t,from,text,kind:kind||"t",x:x||{},tm:S.t,tk:from==="me"?2:0};LOG[t].push(m);TH[t].on=1;
+ if(from!=="me")LOG[t].forEach(y=>{if(y.from==="me")y.tk=3});
+ if(openT===t&&cur==="wa"){drawChat()}else if(from!=="me"){UN[t]=(UN[t]||0)+1;banner(D.TH[t].n,kind==="vn"?"🎙️ Pesan suara":(D.TH[t].grp?from+": ":"")+text,()=>{go("wa");openChat(t)})}badge();return m}
+function delLast(t,who){for(let i=LOG[t].length-1;i>=0;i--){const m=LOG[t][i];if(m.from===who&&m.kind!=="del"){m.kind="del";break}}if(openT===t&&cur==="wa")drawChat()}
+function showCh(){const c=$("#chs");c.innerHTML="";c.style.display="none";if(!PEND||PEND.tid!==openT||cur!=="wa")return;c.style.display="flex";
+ PEND.opts.forEach(o=>{const b=h("button",null,o[0]);b.onclick=()=>{const p=PEND;PEND=null;c.style.display="none";badge();p.res(o)};c.append(b)});$("#cb").scrollTop=$("#cb").scrollHeight}
+function choose(t,opts){return new Promise(res=>{PEND={tid:t,opts,res};badge();if(!(openT===t&&cur==="wa"))banner("Menunggu balasanmu","Buka WhatsApp: "+D.TH[t].n,()=>{go("wa");openChat(t)});else showCh()})}
+async function typing(t){if(openT===t&&cur==="wa"){$("#cs").innerHTML='mengetik <span class="ty"><i></i><i></i><i></i></span>';await wait(rnd(900,1600));$("#cs").textContent=D.TH[t].mem||(t==="w"?"nomor tidak dikenal":"online")}else await wait(rnd(700,1200))}
+async function typeIn(text){if(!(openT&&cur==="wa"))return;const i=$("#ci");gl();for(const c of text){i.value+=c;await wait(70)}await wait(900);while(i.value){i.value=i.value.slice(0,-1);await wait(25)}}
+
+/* --- Eksekutor beat --- */
+async function exec(b){switch(b[0]){
+ case "bab":{S.bab=b[1];status();const o=$("#bab");$("#bn1").textContent="BABAK "+b[1]+" / 6";$("#bn2").textContent=D.BAB[b[1]];$("#bn3").textContent="Pukul "+S.t;o.classList.add("on");await wait(2200);o.classList.remove("on");await wait(400);break}
+ case "t":S.t=b[1];status();break;case "b":S.bat=b[1];status();break;case "sig":S.sig=b[1];status();break;case "cam":S.cam=b[1];status();break;
+ case "w":await wait(b[1]);break;
+ case "m":await typing(b[1]);add(b[1],b[2],b[3]);await wait(rnd(350,700));break;
+ case "u":await wait(600);add(b[1],"me",b[2]);await wait(500);break;
+ case "vn":await typing(b[1]);add(b[1],b[2],"","vn",{dur:b[3],tr:b[4]});await wait(600);break;
+ case "sys":banner(b[1],b[2],null,1);await wait(900);break;
+ case "gl":gl();await wait(400);break;
+ case "dim":$("#dm").style.opacity=.55;await wait(1700);$("#dm").style.opacity=.2;break;
+ case "typ":await typeIn(b[2]);break;
+ case "del":delLast(b[1],"me");await wait(500);break;
+ case "photo":{const p=PH.find(x=>x.id===b[1]);if(!p)PH.push({id:b[1],nw:1});badge();await wait(500);break}
+ case "ord":{if(b[1]==="x1"){OD.push({id:"x1",nw:1})}else S.f.x1d=1;badge();await wait(400);break}
+ case "pop":$("#mtt").textContent=b[1];$("#mtx").textContent=b[2];$("#mimg").innerHTML="";$("#mi").textContent="⚠️";$("#md").classList.add("on");gl();await new Promise(r=>{$("#mx").onclick=()=>{$("#md").classList.remove("on");r()}});break;
+ case "c":{const[,t,opts]=b,pick=await choose(t,opts),[label,send,flag,rep,stop]=pick;
+  if(send!==null){add(t,"me",send===""?label:send);await wait(500)}setf(flag||{});
+  const loop=opts.some(o=>o[4]);if(loop&&!stop){Q.unshift(...(rep||[]),["c",t,opts.filter(o=>o!==pick)])}else Q.unshift(...(rep||[]));break}
+ case "end":ending();Q=[];break}}
+async function run(id){while(Q.length&&id===runId){await exec(Q.shift())}}
+
+/* --- Galeri, Catatan, Pesanan --- */
+const svg=(p)=>{const d=D.PH[p.id],big=p.id==="door"||p.id==="street";return"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${d.s}'/><stop offset='1' stop-color='#05090b'/></linearGradient></defs><rect width='400' height='400' fill='url(#g)'/>${p.id==="door"?"<rect x='130' y='70' width='140' height='260' fill='#d9d9d2'/><circle cx='252' cy='210' r='7' fill='#777'/><rect x='130' y='326' width='140' height='6' fill='#ffd37a' opacity='.5'/>":p.id==="street"?"<rect x='0' y='250' width='400' height='150' fill='#10161a'/><circle cx='320' cy='80' r='34' fill='#ffd37a' opacity='.25'/><rect x='95' y='120' width='6' height='140' fill='#222'/><rect x='170' y='170' width='60' height='80' fill='#1a2227'/>":`<text x='200' y='225' font-size='110' text-anchor='middle'>${d.e}</text>`}<text x='200' y='380' font-size='16' text-anchor='middle' fill='#8fa'>${big?"":""}</text></svg>`)};
+function rGal(){const g=$("#gr");g.innerHTML="";PH.forEach(p=>{const d=D.PH[p.id],t=h("button","th2");const im=new Image();im.src=svg(p);im.alt=d.c;t.append(im);if(p.nw)t.append(h("span","nw","BARU"));t.setAttribute("aria-label",d.c);
+  t.onclick=()=>{p.nw=0;badge();$("#mtt").textContent=d.c;$("#mtx").textContent=d.info||"Dari galeri pribadi";$("#mi").textContent="";const i2=new Image();i2.src=svg(p);i2.style.cssText="width:min(260px,70vw);border-radius:12px";$("#mimg").innerHTML="";$("#mimg").append(i2);$("#mx").onclick=()=>$("#md").classList.remove("on");$("#md").classList.add("on");rGal()};g.append(t)})}
+function rNotes(){$("#nDet").style.display="none";$("#nList").style.display="flex";const l=$("#nl");l.innerHTML="";D.NOTES.forEach(n=>{const b=h("button","nt",`<b>${n.t}</b><div class="dim" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n.x.split("\n")[0]}</div>`);b.onclick=()=>{$("#nList").style.display="none";$("#nDet").style.display="flex";$("#nt").textContent=n.t;$("#nx").textContent=n.x};l.append(b)})}
+$("#nbk").onclick=rNotes;
+function rOrd(){const l=$("#ol");l.innerHTML="";OD.slice().reverse().forEach(o=>{const d=D.ORD[o.id];o.nw=0;const e=h("div","ord"+(d.sus?" sus":""),`<b>${d.n}</b><div class="dim" style="font-size:13px">${d.d}</div>${d.sus&&S.f.x1d?`<div style="font-size:13px;white-space:pre-wrap;margin-top:6px;color:#f3a;">${d.det}</div>`:d.sus?`<div class="dim" style="font-size:12px;margin-top:4px">Ketuk untuk lihat detail…</div>`:""}`);if(d.sus)e.onclick=()=>{S.f.x1d=1;rOrd()};l.append(e)});badge()}
+
+/* --- Ending --- */
+async function ending(){const f=S.f,help=(f.code?1:0)+(f.om?1:0)+(f.nb?1:0);let k;
+ if(f.act==="open"||(f.panic||0)>=3)k="bad";
+ else if(f.act==="wait")k=f.code&&f.om?"safe":help>=1?"tense":"manip";
+ else k=help>=2?"tense":"manip";
+ FOUND.add(k);const E=D.RESP.END[k];S.bab=6;S.bat=k==="safe"?3:1;if(k==="bad")S.sig="none";status();$("#dm").style.opacity=0;
+ await wait(800);go("end");$("#et").textContent=E.t;$("#el").innerHTML="";$("#es").classList.remove("on");$("#rs").classList.remove("on");
+ for(const t of E.l){const p=h("div","fl",t);$("#el").append(p);await wait(60);p.classList.add("on");await wait(OPT.low?1000:2000)}
+ const help2=["sandi darurat "+(f.code?"✔":"✘"),"memancing Om "+(f.om?"✔":"✘"),"menghubungi tetangga "+(f.nb?"✔":"✘")].join(" · ");
+ $("#es").innerHTML=`Babak 6/6 selesai · ${help2}<br>Pesan dihapus peretas: ${f.exposed||0} · Ending ditemukan: ${FOUND.size}/4<br><br>Cerita ini fiksi. Kalau kamu atau orang di sekitarmu mengalami penguntitan atau penyadapan di dunia nyata, ceritakan ke orang yang dipercaya dan hubungi pihak berwenang atau layanan bantuan setempat.`;
+ $("#es").classList.add("on");$("#rs").classList.add("on")}
+$("#rs").onclick=()=>{runId++;fresh();cur="end";go("lock");$("#fnd").textContent=""};
+
+/* --- Mulai --- */
+function draw(){status();badge()}
+$("#oLow").onclick=()=>{OPT.low=!OPT.low;document.body.classList.toggle("rm",OPT.low);$("#oLow").lastElementChild.textContent=OPT.low?"Nyala":"Mati"};
+$("#oFast").onclick=()=>{OPT.fast=!OPT.fast;$("#oFast").lastElementChild.textContent=OPT.fast?"Nyala":"Mati"};
+$("#start").onclick=()=>go("lock");
+$("#unl").onclick=()=>{go("home");if(!S.started){S.started=1;runId++;run(runId)}};
+fresh();
 </script>
 </body>
 </html>
